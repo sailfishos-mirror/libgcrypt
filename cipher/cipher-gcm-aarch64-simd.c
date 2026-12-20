@@ -28,15 +28,8 @@
 #ifdef GCM_USE_AARCH64
 
 #include "simd-common-aarch64.h"
+#include "asm-func-attr.h"
 #include <arm_neon.h>
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INLINE __attribute__((noinline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR          NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE   ASM_FUNC_ATTR ALWAYS_INLINE
-#define ASM_FUNC_ATTR_NOINLINE ASM_FUNC_ATTR NO_INLINE
 
 static ASM_FUNC_ATTR_INLINE uint64x2_t
 byteswap_u64x2(uint64x2_t vec)

@@ -21,6 +21,7 @@
 
 #include "types.h"
 #include "g10lib.h"
+#include "asm-func-attr.h"
 
 #if defined(HAVE_GCC_INLINE_ASM_SHAEXT) && \
     defined(HAVE_GCC_INLINE_ASM_SSE41) && defined(USE_SHA256) && \
@@ -33,10 +34,6 @@
 #if __clang__
 #  pragma clang attribute push (__attribute__((target("no-sse"))), apply_to = function)
 #endif
-
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR NO_INSTRUMENT_FUNCTION
 
 /* Two macros to be called prior and after the use of SHA-EXT
    instructions.  There should be no external function calls between

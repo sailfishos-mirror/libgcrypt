@@ -21,6 +21,7 @@
 
 #include "types.h"
 #include "g10lib.h"
+#include "asm-func-attr.h"
 
 #if defined(HAVE_GCC_INLINE_ASM_SHA512) && \
     defined(USE_SHA512) && defined(ENABLE_SHAEXT_SUPPORT)
@@ -32,10 +33,6 @@
 #if __clang__
 #  pragma clang attribute push (__attribute__((target("no-sse"))), apply_to = function)
 #endif
-
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR NO_INSTRUMENT_FUNCTION
 
 /* Two macros to be called prior and after the use of SHA512
   instructions.  There should be no external function calls between

@@ -22,19 +22,11 @@
 #include "g10lib.h"
 #include "simd-common-riscv.h"
 #include "cipher-internal.h"
+#include "asm-func-attr.h"
 
 #ifdef GCM_USE_RISCV_ZVKG
 
 #include <riscv_vector.h>
-
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INLINE __attribute__((noinline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR          NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE   ASM_FUNC_ATTR ALWAYS_INLINE
-#define ASM_FUNC_ATTR_NOINLINE ASM_FUNC_ATTR NO_INLINE
 
 
 #define cast_u8m1_u32m1(a) __riscv_vreinterpret_v_u8m1_u32m1(a)

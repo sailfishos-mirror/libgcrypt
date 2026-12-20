@@ -27,8 +27,6 @@
 
 #include "asm-inline-s390x.h"
 
-#define NO_INLINE __attribute__((noinline))
-
 struct aes_s390x_gcm_params_s
 {
   u32 reserved[3];
@@ -510,7 +508,7 @@ static void aes_s390x_xts_crypt(void *context, unsigned char *tweak,
   wipememory (&params, sizeof(params));
 }
 
-static NO_INLINE void
+static NOINLINE_FUNC void
 aes_s390x_ocb_prepare_Ls (gcry_cipher_hd_t c, u64 blkn, const void *Ls[64],
 			  const void ***pl)
 {
@@ -545,7 +543,7 @@ aes_s390x_ocb_get_l (gcry_cipher_hd_t c, u64 n)
   return c->u_mode.ocb.L[ntz];
 }
 
-static NO_INLINE void
+static NOINLINE_FUNC void
 aes_s390x_ocb_checksum (unsigned char *checksum, const void *plainbuf_arg,
 			size_t nblks)
 {
@@ -594,7 +592,7 @@ aes_s390x_ocb_checksum (unsigned char *checksum, const void *plainbuf_arg,
   wipememory (tmp0, sizeof(tmp0));
 }
 
-static NO_INLINE size_t
+static NOINLINE_FUNC size_t
 aes_s390x_ocb_enc (gcry_cipher_hd_t c, void *outbuf_arg,
 		   const void *inbuf_arg, size_t nblocks_arg)
 {
@@ -754,7 +752,7 @@ aes_s390x_ocb_enc (gcry_cipher_hd_t c, void *outbuf_arg,
   return 0;
 }
 
-static NO_INLINE size_t
+static NOINLINE_FUNC size_t
 aes_s390x_ocb_dec (gcry_cipher_hd_t c, void *outbuf_arg,
 		   const void *inbuf_arg, size_t nblocks_arg)
 {

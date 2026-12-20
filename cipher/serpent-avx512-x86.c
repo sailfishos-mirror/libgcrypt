@@ -36,9 +36,6 @@
 #include "cipher-internal.h"
 #include "bulkhelp.h"
 
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INLINE __attribute__((noinline))
-
 /* Number of rounds per Serpent encrypt/decrypt operation.  */
 #define ROUNDS 32
 
@@ -664,7 +661,7 @@ ocb_input(__m512i *vchecksum, __m128i *voffset, const unsigned char *input,
   return vin ^ voffsets;
 }
 
-static NO_INLINE void
+static NOINLINE_FUNC void
 serpent_avx512_blk32(const void *c, unsigned char *output,
 		     const unsigned char *input, int mode,
 		     unsigned char *iv, unsigned char *checksum,

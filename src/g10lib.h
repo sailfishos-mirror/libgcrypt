@@ -81,6 +81,13 @@
 #define NOINLINE_FUNC
 #endif
 
+/* Force inlining of function.  Replaces the 'inline' keyword.  */
+#ifdef HAVE_GCC_ATTRIBUTE_ALWAYS_INLINE
+#define ALWAYS_INLINE inline __attribute__((always_inline))
+#else
+#define ALWAYS_INLINE inline
+#endif
+
 #if __GNUC__ >= 3
 #define LIKELY(expr)      __builtin_expect( !!(expr), 1 )
 #define UNLIKELY(expr)    __builtin_expect( !!(expr), 0 )

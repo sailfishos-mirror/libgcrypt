@@ -27,17 +27,10 @@
 #include "simd-common-riscv.h"
 #include "rijndael-internal.h"
 #include "cipher-internal.h"
+#include "asm-func-attr.h"
 
 #include <riscv_vector.h>
 
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INLINE __attribute__((noinline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR          NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE   ALWAYS_INLINE ASM_FUNC_ATTR
-#define ASM_FUNC_ATTR_NOINLINE NO_INLINE ASM_FUNC_ATTR
 
 #ifdef HAVE_GCC_ATTRIBUTE_OPTIMIZE
 # define FUNC_ATTR_OPT_O2 __attribute__((optimize("-O2")))

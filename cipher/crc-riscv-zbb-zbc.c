@@ -27,20 +27,12 @@
 #include "g10lib.h"
 
 #include "bufhelp.h"
+#include "asm-func-attr.h"
 
 
 #if defined (__riscv) && \
     (__riscv_xlen == 64) && \
     defined(HAVE_GCC_INLINE_ASM_RISCV)
-
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INLINE __attribute__((noinline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR          NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE   ASM_FUNC_ATTR ALWAYS_INLINE
-#define ASM_FUNC_ATTR_NOINLINE ASM_FUNC_ATTR NO_INLINE
 
 
 typedef struct

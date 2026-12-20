@@ -45,6 +45,7 @@
 #include "bufhelp.h"
 #include "rijndael-internal.h"
 #include "./cipher-internal.h"
+#include "asm-func-attr.h"
 
 
 #ifdef USE_SSSE3
@@ -57,13 +58,6 @@
 #if __clang__
 #  pragma clang attribute push (__attribute__((target("no-sse"))), apply_to = function)
 #endif
-
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR        NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE ASM_FUNC_ATTR ALWAYS_INLINE
 
 
 /* Copy of ocb_get_l needed here as GCC is unable to inline ocb_get_l

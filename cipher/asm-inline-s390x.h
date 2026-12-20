@@ -22,8 +22,7 @@
 #define GCRY_ASM_INLINE_S390X_H
 
 #include <config.h>
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
+#include "g10lib.h"
 
 typedef unsigned int u128_t __attribute__ ((mode (TI)));
 

@@ -35,20 +35,6 @@
 # define ATTR_ALIGNED_64
 #endif
 
-/* Attribute macro to force inlining of function. */
-#if __GNUC__ >= 4
-#  define ALWAYS_INLINE inline __attribute__ ((always_inline))
-#else
-#  define ALWAYS_INLINE inline
-#endif
-
-/* Attribute macro to prevent inlining of function. */
-#if __GNUC__ >= 4
-#  define NO_INLINE __attribute__ ((noinline))
-#else
-#  define NO_INLINE
-#endif
-
 
 /* USE_AESNI_AVX inidicates whether to compile with Intel AES-NI/AVX code. */
 #undef USE_AESNI_AVX
@@ -815,7 +801,7 @@ aria_gsrk(u32 *rk, u32 *x, u32 *y, u32 n)
 }
 
 
-static NO_INLINE void
+static NOINLINE_FUNC void
 aria_set_encrypt_key(ARIA_context *ctx, const byte *in_key, u32 key_len)
 {
   u32 w0[4], w1[4], w2[4], w3[4];
@@ -1020,7 +1006,7 @@ aria_crypt_uses_sboxes(ARIA_context *ctx)
   return 1;
 }
 
-static NO_INLINE unsigned int
+static NOINLINE_FUNC unsigned int
 aria_crypt(ARIA_context *ctx, byte *out, const byte *in,
 	   u32 key[][ARIA_RD_KEY_WORDS])
 {

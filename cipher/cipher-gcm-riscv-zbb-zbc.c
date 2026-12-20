@@ -24,16 +24,9 @@
 #include "cipher.h"
 #include "bufhelp.h"
 #include "cipher-internal.h"
+#include "asm-func-attr.h"
 
 #ifdef GCM_USE_RISCV_ZBB_ZBC
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INLINE __attribute__((noinline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR          NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE   ASM_FUNC_ATTR ALWAYS_INLINE
-#define ASM_FUNC_ATTR_NOINLINE ASM_FUNC_ATTR NO_INLINE
 
 typedef struct { u64 val[2]; } u64x2;
 typedef struct { u64x2 val[2]; } u64x2x2;

@@ -1156,6 +1156,23 @@ if test "$gcry_cv_gcc_attribute_may_alias" = "yes" ; then
 fi
 
 
+#
+# Check whether the compiler supports the GCC style always_inline attribute
+#
+AC_CACHE_CHECK([whether the GCC style always_inline attribute is supported],
+       [gcry_cv_gcc_attribute_always_inline],
+       [gcry_cv_gcc_attribute_always_inline=no
+        AC_COMPILE_IFELSE([AC_LANG_SOURCE(
+          [[static inline __attribute__((always_inline)) int
+            foo (int i) { return i + 1; }
+            int bar (int i) { return foo (i); }]])],
+          [gcry_cv_gcc_attribute_always_inline=yes])])
+if test "$gcry_cv_gcc_attribute_always_inline" = "yes" ; then
+   AC_DEFINE(HAVE_GCC_ATTRIBUTE_ALWAYS_INLINE,1,
+     [Defined if a GCC style "__attribute__((always_inline))" is supported])
+fi
+
+
 # Restore flags.
 CFLAGS=$_gcc_cflags_save;
 

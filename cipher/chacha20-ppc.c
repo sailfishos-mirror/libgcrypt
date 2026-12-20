@@ -32,20 +32,12 @@
 
 #include "mpi-internal.h"
 #include "longlong.h"
+#include "asm-func-attr.h"
 
 
 typedef vector unsigned char vector16x_u8;
 typedef vector unsigned int vector4x_u32;
 typedef vector unsigned long long vector2x_u64;
-
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INLINE __attribute__((noinline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR          NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE   ASM_FUNC_ATTR ALWAYS_INLINE
-#define ASM_FUNC_ATTR_NOINLINE ASM_FUNC_ATTR NO_INLINE
 
 
 #ifdef WORDS_BIGENDIAN

@@ -27,6 +27,7 @@
 #define G10_RIJNDAEL_PPC_COMMON_H
 
 #include "simd-common-ppc.h"
+#include "asm-func-attr.h"
 #include <altivec.h>
 
 
@@ -37,15 +38,6 @@ typedef union
 {
   u32 data32[4];
 } __attribute__((packed, aligned(1), may_alias)) u128_t;
-
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INLINE __attribute__((noinline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR          NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE   ASM_FUNC_ATTR ALWAYS_INLINE
-#define ASM_FUNC_ATTR_NOINLINE ASM_FUNC_ATTR NO_INLINE
 
 
 #define ALIGNED_LOAD(in_ptr, offs) \

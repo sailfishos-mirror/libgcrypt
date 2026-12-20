@@ -31,15 +31,12 @@
 
 #include <config.h>
 #include "types.h"
+#include "asm-func-attr.h"
 
 
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INLINE __attribute__((noinline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR          NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE   ASM_FUNC_ATTR ALWAYS_INLINE
-#define ASM_FUNC_ATTR_NOINLINE ASM_FUNC_ATTR NO_INLINE SIMD128_OPT_ATTR
+/* Noinline functions also need target/optimization attributes. */
+#undef ASM_FUNC_ATTR_NOINLINE
+#define ASM_FUNC_ATTR_NOINLINE ASM_FUNC_ATTR NOINLINE_FUNC SIMD128_OPT_ATTR
 
 
 #if defined(HAVE_GCC_INLINE_ASM_PPC_ALTIVEC) && !defined(WORDS_BIGENDIAN)

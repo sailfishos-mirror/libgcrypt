@@ -62,6 +62,7 @@
     defined(HAVE_GCC_INLINE_ASM_SSSE3) && defined(USE_SHA512)
 
 #include "bufhelp.h"
+#include "asm-func-attr.h"
 
 
 #if _GCRY_GCC_VERSION >= 40400 /* 4.4 */
@@ -73,15 +74,6 @@
 #  pragma clang attribute push (__attribute__((target("no-sse"))), apply_to = function)
 #  pragma clang attribute push (__attribute__((target("no-mmx"))), apply_to = function)
 #endif
-
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INLINE __attribute__((noinline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR          NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE   ASM_FUNC_ATTR ALWAYS_INLINE
-#define ASM_FUNC_ATTR_NOINLINE ASM_FUNC_ATTR NO_INLINE
 
 
 static const u64 K[80] __attribute__ ((aligned (16))) =

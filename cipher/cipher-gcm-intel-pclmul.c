@@ -28,6 +28,7 @@
 #include "cipher.h"
 #include "bufhelp.h"
 #include "./cipher-internal.h"
+#include "asm-func-attr.h"
 
 
 #ifdef GCM_USE_INTEL_PCLMUL
@@ -40,13 +41,6 @@
 #if __clang__
 #  pragma clang attribute push (__attribute__((target("no-sse"))), apply_to = function)
 #endif
-
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR        NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE ASM_FUNC_ATTR ALWAYS_INLINE
 
 
 #define GCM_INTEL_USE_VPCLMUL_AVX2         (1 << 0)

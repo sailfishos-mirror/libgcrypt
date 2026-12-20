@@ -81,13 +81,8 @@
 #ifdef GCM_USE_PPC_VPMSUM
 
 #include "simd-common-ppc.h"
+#include "asm-func-attr.h"
 #include <altivec.h>
-
-#define ALWAYS_INLINE inline __attribute__((always_inline))
-#define NO_INSTRUMENT_FUNCTION __attribute__((no_instrument_function))
-
-#define ASM_FUNC_ATTR        NO_INSTRUMENT_FUNCTION
-#define ASM_FUNC_ATTR_INLINE ASM_FUNC_ATTR ALWAYS_INLINE
 
 #define ALIGNED_16 __attribute__ ((aligned (16)))
 

@@ -78,6 +78,7 @@ EXTRA_libcipher_la_SOURCES = \
 	asm-common-arm.h \
 	asm-common-i386.h \
 	asm-common-s390x.h \
+	asm-func-attr.h \
 	asm-inline-s390x.h \
 	asm-poly1305-aarch64.h \
 	asm-poly1305-amd64.h \
