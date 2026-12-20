@@ -20,6 +20,7 @@
 #include <config.h>
 
 #include "types.h"
+#include "g10lib.h"
 
 #if defined(HAVE_GCC_INLINE_ASM_SHAEXT) && \
     defined(HAVE_GCC_INLINE_ASM_SSE41) && defined(USE_SHA256) && \
