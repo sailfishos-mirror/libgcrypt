@@ -112,8 +112,8 @@ typedef int mpi_size_t;        /* (must be a signed type) */
 void _gcry_mpi_immutable_failed (void);
 #define mpi_immutable_failed() _gcry_mpi_immutable_failed ()
 
-#define mpi_is_const(a)       ((a)->flags&32)
-#define mpi_is_immutable(a)   ((a)->flags&16)
+#define mpi_is_const(a)       ((a)->flags&GCRYMPI_FLAG_CONST)
+#define mpi_is_immutable(a)   ((a)->flags&GCRYMPI_FLAG_IMMUTABLE)
 #define mpi_is_opaque(a)      ((a) && ((a)->flags&GCRYMPI_FLAG_OPAQUE))
 #define mpi_is_secure(a)      ((a) && ((a)->flags&GCRYMPI_FLAG_SECURE))
 #define mpi_clear(a)          _gcry_mpi_clear ((a))

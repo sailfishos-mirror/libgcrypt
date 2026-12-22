@@ -96,6 +96,9 @@ test_const_and_immutable (void)
     die ("failed to set immutable flag\n");
   if (gcry_mpi_get_flag (one, GCRYMPI_FLAG_CONST))
     die ("const flag unexpectly set\n");
+  gcry_mpi_set_ui (one, 2);
+  if (gcry_mpi_cmp_ui (one, 1))
+    die ("immutable MPI was changed\n");
 
   second_one = gcry_mpi_copy (one);
   if (gcry_mpi_get_flag (second_one, GCRYMPI_FLAG_IMMUTABLE))
@@ -128,7 +131,9 @@ test_const_and_immutable (void)
     die ("clearing immutable flag not ignored for a constant MPI\n");
   if (!gcry_mpi_get_flag (one, GCRYMPI_FLAG_CONST))
     die ("const flag unexpectly cleared\n");
-
+  gcry_mpi_set_ui (one, 2);
+  if (gcry_mpi_cmp_ui (one, 1))
+    die ("constant MPI was changed\n");
 
   second_one = gcry_mpi_set (NULL, GCRYMPI_CONST_ONE);
   if (gcry_mpi_get_flag (second_one, GCRYMPI_FLAG_IMMUTABLE))
