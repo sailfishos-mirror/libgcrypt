@@ -1283,6 +1283,8 @@ mpi_ec_setup_elliptic_curve (mpi_ec_t ec, int flags,
                 }
             }
         }
+      else if (!errc && ec->d)
+        mpi_resize (ec->d, ec->p->nlimbs);
     }
 
   return errc;
