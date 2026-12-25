@@ -1094,6 +1094,19 @@ secret_core_std (gcry_mpi_t M, gcry_mpi_t C,
 }
 
 
+/* w = v mod u, with _gcry_mpih_mod_lli.  w may be u.  */
+static void
+mpi_mod_lli (gcry_mpi_t w, gcry_mpi_t v, gcry_mpi_t u)
+{
+  mpi_size_t usize = u->nlimbs;
+  mpi_ptr_t rp = _gcry_mpih_mod_lli (v->d, v->nlimbs, u->d, usize);
+
+  _gcry_mpi_assign_limb_space (w, rp, usize);
+  w->nlimbs = usize;
+  w->sign = 0;
+}
+
+
 /* Secret key operation - using the CRT.
  *
  *      m1 = c ^ (d mod (p-1)) mod p
@@ -1124,7 +1137,7 @@ secret_core_crt (gcry_mpi_t M, gcry_mpi_t C,
   mpi_set_highbit (r, r_nbits - 1);
   mpi_sub_ui ( h, P, 1 );
   mpi_mul ( D_blind, h, r );
-  mpi_fdiv_r ( h, D, h );
+  mpi_mod_lli ( h, D, h );
   mpi_add ( D_blind, D_blind, h );
   mpi_powm ( m1, C, D_blind, P );
 
@@ -1134,7 +1147,7 @@ secret_core_crt (gcry_mpi_t M, gcry_mpi_t C,
   mpi_set_highbit (r, r_nbits - 1);
   mpi_sub_ui ( h, Q, 1  );
   mpi_mul ( D_blind, h, r );
-  mpi_fdiv_r ( h, D, h );
+  mpi_mod_lli ( h, D, h );
   mpi_add ( D_blind, D_blind, h );
   mpi_powm ( m2, C, D_blind, Q );
 
