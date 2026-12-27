@@ -3061,6 +3061,8 @@ m4_define([GCRY_RISCV_VECTOR_CRYPTO_INTRINSICS_TEST],
 	vuint64m1_t a = __riscv_vle64_v_u64m1((void *)(ptr + 0 * vl), vl);
 	vuint64m1_t b = __riscv_vle64_v_u64m1((void *)(ptr + 2 * vl), vl);
 	vuint64m1_t c = __riscv_vclmul_vv_u64m1(a, b, vl);
+	c = __riscv_vclmul_vx_u64m1(c, 0x1234, vl);
+	c = __riscv_vclmulh_vx_u64m1(c, 0x5678, vl);
 	__riscv_vse64_v_u64m1((void *)(ptr + 0 * vl), c, vl);
       }
       void test_sm3(unsigned int *ptr)
@@ -3093,7 +3095,12 @@ m4_define([GCRY_RISCV_VECTOR_CRYPTO_INTRINSICS_TEST],
 	int vl = __riscv_vsetvl_e32m1 (4);
 	vuint32m1_t a = __riscv_vle32_v_u32m1(ptr + 0 * vl, vl);
 	vuint32m1_t b = __riscv_vrev8_v_u32m1(a, vl);
+	vuint64m1_t c, d;
 	__riscv_vse32_v_u32m1(ptr + 0 * vl, b, vl);
+	vl = __riscv_vsetvl_e64m1 (2);
+	c = __riscv_vle64_v_u64m1((void *)(ptr + 0 * vl), vl);
+	d = __riscv_vrev8_v_u64m1(c, vl);
+	__riscv_vse64_v_u64m1((void *)(ptr + 0 * vl), d, vl);
       }
       void test_rotate(unsigned int *ptr)
       {
@@ -4160,6 +4167,7 @@ if test "$found" = "1" ; then
       riscv64-*-*)
          # Build with the RISC-V vector implementation
          GCRYPT_ASM_DIGESTS="$GCRYPT_ASM_DIGESTS crc-riscv-zbb-zbc.lo"
+         GCRYPT_ASM_DIGESTS="$GCRYPT_ASM_DIGESTS crc-riscv-zvbc.lo"
       ;;
    esac
 fi

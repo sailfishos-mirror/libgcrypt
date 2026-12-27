@@ -71,6 +71,14 @@
 # define USE_RISCV_ZBB_ZBC 1
 #endif
 
+/* USE_RISCV_ZVBC indicates whether to enable RISC-V vector Zvbc code. */
+#undef USE_RISCV_ZVBC
+#if defined (__riscv) && (__riscv_xlen == 64) && \
+    defined(HAVE_COMPATIBLE_CC_RISCV_VECTOR_INTRINSICS) && \
+    defined(HAVE_COMPATIBLE_CC_RISCV_VECTOR_CRYPTO_INTRINSICS)
+# define USE_RISCV_ZVBC 1
+#endif
+
 
 typedef struct
 {
@@ -87,6 +95,9 @@ typedef struct
 #endif
 #ifdef USE_RISCV_ZBB_ZBC
   unsigned int use_riscv_zbc:1;        /* RISC-V Zbc shall be used. */
+#endif
+#ifdef USE_RISCV_ZVBC
+  unsigned int use_riscv_zvbc:1;       /* RISC-V Zvbc shall be used. */
 #endif
   byte buf[4];
 }
@@ -120,6 +131,22 @@ void _gcry_crc24rfc2440_ppc8_vpmsum (u32 *pcrc, const byte *inbuf,
 void _gcry_crc32_riscv_zbb_zbc (u32 *pcrc, const byte *inbuf, size_t inlen);
 void _gcry_crc24rfc2440_riscv_zbb_zbc (u32 *pcrc, const byte *inbuf,
 				       size_t inlen);
+#endif
+
+#ifdef USE_RISCV_ZVBC
+#ifdef USE_RISCV_ZBB_ZBC
+/* Shorter inputs are faster with Zbc code. */
+#define RISCV_ZVBC_MIN_LEN_WITH_ZBC 512
+#define RISCV_ZVBC_USE_FOR_LEN(ctx, len) \
+  (!(ctx)->use_riscv_zbc || (len) >= RISCV_ZVBC_MIN_LEN_WITH_ZBC)
+#else
+#define RISCV_ZVBC_USE_FOR_LEN(ctx, len) 1
+#endif
+
+/*-- crc-riscv-zvbc.c --*/
+void _gcry_crc32_riscv_zvbc (u32 *pcrc, const byte *inbuf, size_t inlen);
+void _gcry_crc24rfc2440_riscv_zvbc (u32 *pcrc, const byte *inbuf,
+				    size_t inlen);
 #endif
 
 
@@ -439,6 +466,13 @@ generic_crc32_init (void *context, unsigned int flags, u32 init_value)
 		       && (hwf & HWF_RISCV_ZBB)
 		       && (hwf & HWF_RISCV_ZBC);
 #endif
+#ifdef USE_RISCV_ZVBC
+  ctx->use_riscv_zvbc = (hwf & HWF_RISCV_IMAFDC)
+			&& (hwf & HWF_RISCV_B)
+			&& (hwf & HWF_RISCV_V)
+			&& (hwf & HWF_RISCV_ZVBC)
+			&& (hwf & HWF_RISCV_ZVKB);
+#endif
 
   (void)flags;
   (void)hwf;
@@ -477,6 +511,13 @@ crc32_write (void *context, const void *inbuf_arg, size_t inlen)
   if (ctx->use_vpmsum)
     {
       _gcry_crc32_ppc8_vpmsum(&ctx->CRC, inbuf, inlen);
+      return;
+    }
+#endif
+#ifdef USE_RISCV_ZVBC
+  if (ctx->use_riscv_zvbc && RISCV_ZVBC_USE_FOR_LEN(ctx, inlen))
+    {
+      _gcry_crc32_riscv_zvbc(&ctx->CRC, inbuf, inlen);
       return;
     }
 #endif
@@ -878,6 +919,13 @@ crc24rfc2440_init (void *context, unsigned int flags)
 		       && (hwf & HWF_RISCV_ZBB)
 		       && (hwf & HWF_RISCV_ZBC);
 #endif
+#ifdef USE_RISCV_ZVBC
+  ctx->use_riscv_zvbc = (hwf & HWF_RISCV_IMAFDC)
+			&& (hwf & HWF_RISCV_B)
+			&& (hwf & HWF_RISCV_V)
+			&& (hwf & HWF_RISCV_ZVBC)
+			&& (hwf & HWF_RISCV_ZVKB);
+#endif
 
   (void)hwf;
   (void)flags;
@@ -910,6 +958,13 @@ crc24rfc2440_write (void *context, const void *inbuf_arg, size_t inlen)
   if (ctx->use_vpmsum)
     {
       _gcry_crc24rfc2440_ppc8_vpmsum(&ctx->CRC, inbuf, inlen);
+      return;
+    }
+#endif
+#ifdef USE_RISCV_ZVBC
+  if (ctx->use_riscv_zvbc && RISCV_ZVBC_USE_FOR_LEN(ctx, inlen))
+    {
+      _gcry_crc24rfc2440_riscv_zvbc(&ctx->CRC, inbuf, inlen);
       return;
     }
 #endif

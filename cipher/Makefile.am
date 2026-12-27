@@ -100,7 +100,7 @@ EXTRA_libcipher_la_SOURCES = \
 	crc.c crc-intel-pclmul.c crc-armv8-ce.c \
 	crc-armv8-aarch64-ce.S \
 	crc-ppc.c \
-	crc-riscv-zbb-zbc.c \
+	crc-riscv-zbb-zbc.c crc-riscv-zvbc.c crc-riscv-zvbc.h \
 	des.c des-amd64.S \
 	dilithium.c dilithium.h pubkey-dilithium.c \
 	dsa.c \
@@ -505,6 +505,7 @@ riscv_vector_crypto_sm3_cflags = -O2 -march=@MARCH_RVA23U64_BASE@_zvksh_zvkb
 riscv_vector_crypto_sm3_m1_cflags = -O2 -march=@MARCH_RVA23U64_BASE@_zvksh_zvkb_zvl256b
 riscv_vector_crypto_sm4_cflags = -O2 -march=@MARCH_RVA23U64_BASE@_zvksed_zvkb
 riscv_vector_crypto_gcm_cflags = -O2 -march=@MARCH_RVA23U64_BASE@_zvkg_zvkb
+riscv_vector_crypto_crc_cflags = -O2 -march=@MARCH_RVA23U64_BASE@_zvbc_zvkb
 else
 riscv_vector_crypto_zvkb_cflags =
 riscv_vector_crypto_aes_cflags =
@@ -515,6 +516,7 @@ riscv_vector_crypto_sm3_cflags =
 riscv_vector_crypto_sm3_m1_cflags =
 riscv_vector_crypto_sm4_cflags =
 riscv_vector_crypto_gcm_cflags =
+riscv_vector_crypto_crc_cflags =
 endif
 
 chacha20-riscv-zvkb.o: $(srcdir)/chacha20-riscv-zvkb.c Makefile
@@ -523,6 +525,14 @@ chacha20-riscv-zvkb.o: $(srcdir)/chacha20-riscv-zvkb.c Makefile
 
 chacha20-riscv-zvkb.lo: $(srcdir)/chacha20-riscv-zvkb.c Makefile
 	`echo $(LTCOMPILE) $(riscv_vector_crypto_zvkb_cflags) $(custom_depflags) -c $< | $(instrumentation_munging) `
+	$(custom_depfile_lo)
+
+crc-riscv-zvbc.o: $(srcdir)/crc-riscv-zvbc.c Makefile
+	`echo $(COMPILE) $(riscv_vector_crypto_crc_cflags) $(custom_depflags) -c $< | $(instrumentation_munging) `
+	$(custom_depfile_o)
+
+crc-riscv-zvbc.lo: $(srcdir)/crc-riscv-zvbc.c Makefile
+	`echo $(LTCOMPILE) $(riscv_vector_crypto_crc_cflags) $(custom_depflags) -c $< | $(instrumentation_munging) `
 	$(custom_depfile_lo)
 
 cipher-gcm-riscv-zvkg.o: $(srcdir)/cipher-gcm-riscv-zvkg.c Makefile

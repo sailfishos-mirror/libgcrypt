@@ -14388,13 +14388,13 @@ check_one_md (int algo, const char *data, int len, const char *expect, int elen,
   if ((*data == '!' && !data[1]) || /* hash one million times a "a" */
       (*data == '?' && !data[1]))   /* hash million byte data-set with byte pattern 0x00,0x01,0x02,... */
     {
-      char aaa[1000];
+      char aaa[8192];
       size_t left = 1000 * 1000;
       size_t startlen = 1;
       size_t piecelen = startlen;
 
       if (*data == '!')
-        memset (aaa, 'a', 1000);
+        memset (aaa, 'a', sizeof(aaa));
 
       /* Write in chuck with all sizes 1 to 1000 (500500 bytes)  */
       for (i = 1; i <= 1000 && left > 0; i++)
